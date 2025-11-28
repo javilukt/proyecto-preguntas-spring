@@ -11,6 +11,12 @@
         <a href="/view/preguntas/new" class="btn btn-primary">Crear Nueva Pregunta</a>
     </div>
 
+    <!-- Bloque para mostrar el mensaje de feedback -->
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
     <div class="table-responsive">
         <table class="table table-striped table-hover">
             <thead class="table-dark">

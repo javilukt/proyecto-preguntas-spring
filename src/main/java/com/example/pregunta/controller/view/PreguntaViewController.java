@@ -2,6 +2,7 @@ package com.example.pregunta.controller.view;
 
 import com.example.pregunta.entity.Pregunta;
 import com.example.pregunta.service.PreguntaService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -12,8 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-
-import jakarta.validation.Valid;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/view/preguntas")
@@ -39,11 +39,12 @@ public class PreguntaViewController {
     }
 
     @PostMapping
-    public String createPregunta(@Valid Pregunta pregunta, BindingResult result, Model model) {
+    public String createPregunta(@Valid Pregunta pregunta, BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
             return "preguntas/form";
         }
         preguntaService.save(pregunta);
+        redirectAttributes.addFlashAttribute("successMessage", "¡Pregunta creada con éxito!");
         return "redirect:/view/preguntas";
     }
 
@@ -65,18 +66,20 @@ public class PreguntaViewController {
 
     @PostMapping("/update/{id}")
     public String updatePregunta(@PathVariable("id") long id, @Valid Pregunta pregunta,
-                                 BindingResult result, Model model) {
+                                 BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
             pregunta.setId(id);
             return "preguntas/form";
         }
         preguntaService.save(pregunta);
+        redirectAttributes.addFlashAttribute("successMessage", "¡Pregunta actualizada con éxito!");
         return "redirect:/view/preguntas";
     }
 
     @GetMapping("/delete/{id}")
-    public String deletePregunta(@PathVariable("id") long id, Model model) {
+    public String deletePregunta(@PathVariable("id") long id, RedirectAttributes redirectAttributes) {
         preguntaService.findById(id).ifPresent(pregunta -> preguntaService.deleteById(id));
+        redirectAttributes.addFlashAttribute("successMessage", "¡Pregunta eliminada con éxito!");
         return "redirect:/view/preguntas";
     }
 }
